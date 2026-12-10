@@ -24,6 +24,7 @@ Usage
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import re
 import sys
@@ -311,6 +312,8 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-p", "--package", type=Path, required=True)
     ap.add_argument("--urdf", type=Path)
+    ap.add_argument("--config", type=Path,
+                    help="JSON overriding the coupling constants (e.g. another model)")
     ap.add_argument("-o", "--output", type=Path, help="output .xml (default <pkg>/mjcf/<robot>.xml)")
     ap.add_argument("--dry-run", action="store_true", help="print the model, write nothing")
     ap.add_argument("--check", action="store_true", help="exit 1 if the file is out of date")
@@ -325,7 +328,11 @@ def main(argv: list[str] | None = None) -> int:
     if root_links != ["base_link"]:
         raise SystemExit(f"unexpected root link(s): {root_links}")
 
-    xml = emit_mjcf(links, joints, robot, URDF_CONFIG["coupling"])
+    coupling = URDF_CONFIG["coupling"]
+    if args.config:
+        override = json.loads(args.config.read_text(encoding="utf-8"))
+        coupling = override.get("coupling", coupling)
+    xml = emit_mjcf(links, joints, robot, coupling)
 
     out_path = args.output or (args.package / "mjcf" / f"{robot}.xml")
     old = out_path.read_text(encoding="utf-8") if out_path.exists() else None
