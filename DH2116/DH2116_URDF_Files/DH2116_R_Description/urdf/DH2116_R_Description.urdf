@@ -193,12 +193,10 @@
       </geometry>
     </collision>
   </link>
-  <joint name="finger16" type="revolute">
+  <joint name="finger16" type="fixed">
     <origin xyz="0.018488 0.0013515 0.0084805" rpy="-3.1416 -1.5708 0" />
     <parent link="finger15_link" />
     <child link="finger16_link" />
-    <axis xyz="0 0 -1" />
-    <limit lower="0" upper="0" effort="0" velocity="0" />
   </joint>
   <link name="finger21_link">
     <inertial>
@@ -339,12 +337,10 @@
       </geometry>
     </collision>
   </link>
-  <joint name="finger25" type="revolute">
+  <joint name="finger25" type="fixed">
     <origin xyz="-0.018928 -0.0044 0.0083" rpy="-3.1416 1.5698 0" />
     <parent link="finger24_link" />
     <child link="finger25_link" />
-    <axis xyz="0 0 -1" />
-    <limit lower="0" upper="0" effort="0" velocity="0" />
   </joint>
   <link name="finger31_link">
     <inertial>
@@ -485,12 +481,10 @@
       </geometry>
     </collision>
   </link>
-  <joint name="finger35" type="revolute">
+  <joint name="finger35" type="fixed">
     <origin xyz="-0.018753 -0.0050965 0.0085" rpy="-3.1416 1.5698 0" />
     <parent link="finger34_link" />
     <child link="finger35_link" />
-    <axis xyz="0 0 -1" />
-    <limit lower="0" upper="0" effort="0" velocity="0" />
   </joint>
   <link name="finger41_link">
     <inertial>
@@ -631,12 +625,10 @@
       </geometry>
     </collision>
   </link>
-  <joint name="finger45" type="revolute">
+  <joint name="finger45" type="fixed">
     <origin xyz="-0.018928 -0.0044 0.008466" rpy="-3.1416 1.5698 0" />
     <parent link="finger44_link" />
     <child link="finger45_link" />
-    <axis xyz="0 0 -1" />
-    <limit lower="0" upper="0" effort="0" velocity="0" />
   </joint>
   <link name="finger51_link">
     <inertial>
@@ -777,12 +769,10 @@
       </geometry>
     </collision>
   </link>
-  <joint name="finger55" type="revolute">
+  <joint name="finger55" type="fixed">
     <origin xyz="-0.018876 -0.0046172 0.008466" rpy="-3.1416 1.5708 0" />
     <parent link="finger54_link" />
     <child link="finger55_link" />
-    <axis xyz="0 0 -1" />
-    <limit lower="0" upper="0" effort="0" velocity="0" />
   </joint>
 
   <transmission name="trans_finger11">
@@ -835,16 +825,6 @@
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
   </transmission>
-  <transmission name="trans_finger16">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="finger16">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="actuator_finger16">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-  </transmission>
   <transmission name="trans_finger21">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="finger21">
@@ -881,16 +861,6 @@
       <hardwareInterface>EffortJointInterface</hardwareInterface>
     </joint>
     <actuator name="actuator_finger24">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-  </transmission>
-  <transmission name="trans_finger25">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="finger25">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="actuator_finger25">
       <hardwareInterface>EffortJointInterface</hardwareInterface>
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
@@ -935,16 +905,6 @@
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
   </transmission>
-  <transmission name="trans_finger35">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="finger35">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="actuator_finger35">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-  </transmission>
   <transmission name="trans_finger41">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="finger41">
@@ -985,16 +945,6 @@
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
   </transmission>
-  <transmission name="trans_finger45">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="finger45">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="actuator_finger45">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-  </transmission>
   <transmission name="trans_finger51">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="finger51">
@@ -1031,16 +981,6 @@
       <hardwareInterface>EffortJointInterface</hardwareInterface>
     </joint>
     <actuator name="actuator_finger54">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-      <mechanicalReduction>1</mechanicalReduction>
-    </actuator>
-  </transmission>
-  <transmission name="trans_finger55">
-    <type>transmission_interface/SimpleTransmission</type>
-    <joint name="finger55">
-      <hardwareInterface>EffortJointInterface</hardwareInterface>
-    </joint>
-    <actuator name="actuator_finger55">
       <hardwareInterface>EffortJointInterface</hardwareInterface>
       <mechanicalReduction>1</mechanicalReduction>
     </actuator>
